@@ -1,7 +1,3 @@
-/* ========================================
-   ELEMENTOS GENERALES
-   ======================================== */
-
 .logo {
     display: block;
     font-family: var(--letra-titulos);
@@ -275,6 +271,43 @@ button:disabled {
 .mensaje:target,
 .decision:target {
     display: block;
+}
+
+.mensaje-visible {
+    display: block;
+}
+
+.mensaje-error {
+    color: var(--color-marca);
+    border-left-color: var(--color-marca);
+}
+
+.mensaje-exito {
+    color: #145a32;
+    border-left-color: #145a32;
+}
+
+.texto-error {
+    color: var(--color-marca);
+    font-weight: bold;
+}
+
+.texto-exito {
+    color: #145a32;
+    font-weight: bold;
+}
+
+.oculto {
+    display: none;
+}
+
+.celda-seleccionable {
+    cursor: pointer;
+}
+
+.boton-deshabilitado {
+    pointer-events: none;
+    opacity: 0.5;
 }
 
 .ayuda {

@@ -1,7 +1,3 @@
-/* ========================================
-   SISTEMA INTERNO: menú lateral y contenido
-   ======================================== */
-
 .layout {
     display: grid;
     grid-template-columns: 15rem 1fr;

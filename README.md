@@ -2,11 +2,11 @@
 
 Sistema web para la gestión de talento humano y proyectos, orientado a centralizar la administración de colaboradores, solicitudes de vacaciones, registro de labores, gestión de proyectos y generación de información para análisis operativo.
 
-En el **Avance II**, el proyecto presenta la maquetación de interfaces mediante **HTML5 y CSS3**, con organización de estilos, navegación entre páginas y adaptación a distintos tamaños de pantalla. Se utiliza Git y GitHub para el trabajo colaborativo. La lógica funcional y la persistencia de datos forman parte del desarrollo futuro.
+En el **Avance III**, el proyecto incorpora interactividad dinámica mediante **JavaScript puro (Vanilla JS)** del lado del cliente, aplicando manipulación del DOM, manejo de eventos (`click`, `submit`, `input`, `change`), validaciones rigurosas de formularios y simulación de operaciones del sistema (login por roles, CRUD de actividades y feriados, búsqueda y filtros en listas).
 
 **Curso:** SOFT-06 Diseño y Programación Web · Universidad CENFOTEC · Sección SCV · Periodo 2026-C3  
 **Docente:** Stephanie Delgado Brenes  
-**Entrega actual:** Avance II – Implementación de pantallas HTML/CSS.
+**Entrega actual:** Avance III – Interactividad dinámica con JavaScript, validaciones y DOM.
 
 | Recurso | Enlace |
 | --- | --- |
@@ -62,7 +62,7 @@ El sistema contempla tres perfiles principales:
 * Colaborador / Trabajador.
 * Personal de TI.
 
-La solución busca centralizar información relacionada con vacaciones, feriados, actividades laborales, horas trabajadas, proyectos, recursos y colaboradores. En el Avance II se desarrollan las interfaces visuales de Colaborador y Talento Humano a partir de los wireframes del Avance I.
+La solución busca centralizar información relacionada con vacaciones, feriados, actividades laborales, horas trabajadas, proyectos, recursos y colaboradores. A partir de la maquetación HTML y CSS del Avance II, el **Avance III** incorpora la lógica de interacción, validaciones de formularios, manipulación del DOM y simulación de flujos en el navegador.
 
 ### Objetivos
 
@@ -74,13 +74,13 @@ La solución busca centralizar información relacionada con vacaciones, feriados
 * Facilitar la generación de información consolidada para análisis.
 * Mantener trazabilidad sobre las operaciones realizadas dentro del sistema.
 
-Estos objetivos describen el alcance general previsto y no implican que todas las funcionalidades estén operativas en el Avance II.
+Estos objetivos describen el alcance general del sistema; en esta etapa se simulan las operaciones clave en el frontend del lado del cliente.
 
 ---
 
 ## 2. Alcance funcional
 
-Las funcionalidades descritas a continuación corresponden al **alcance planificado**. En el Avance II se implementan sus pantallas y elementos visuales, sin procesamiento real de datos.
+Las funcionalidades descritas a continuación corresponden al alcance del proyecto. En el **Avance III** operan de forma interactiva en el frontend para Colaborador y Talento Humano mediante JavaScript, manteniendo fuera de alcance la conexión a base de datos o servidor backend.
 
 ### 2.1 Talento Humano
 
@@ -128,13 +128,11 @@ La información que registre el sistema podrá utilizarse para analizar:
 * Información de productividad.
 * Seguimiento operativo de proyectos.
 
-En este avance se presenta la interfaz de estadísticas y reportes; los cálculos y datos dinámicos quedan pendientes.
+En el Avance III, la pantalla de estadísticas permite filtrar por período y proyecto con actualización dinámica en el DOM y opción de impresión del reporte.
 
-### 2.5 Fuera de alcance del Avance II
+### 2.5 Fuera de alcance de esta etapa
 
-* Backend, base de datos real y autenticación segura.
-* Almacenamiento persistente mediante `localStorage` u otros mecanismos.
-* Procesamiento efectivo de solicitudes, reportes y formularios.
+* Backend, base de datos real y autenticación con servidor.
 * Envío real de correos electrónicos.
 * Integración con sistemas de planilla, nómina o control de asistencia.
 * Aplicación móvil nativa (se plantea una interfaz web responsive).
@@ -161,13 +159,14 @@ Reglas definidas para la futura implementación funcional:
 | --- | --- |
 | Avance I | README, wireframes de las funcionalidades para Colaborador y Talento Humano, flujo de navegación y procesos del negocio. |
 | Avance II | Maquetación de pantallas HTML/CSS para Colaborador y Talento Humano, navegación mediante enlaces y diseño responsive. |
-| Siguientes | Lógica funcional, validaciones, módulos adicionales —incluido Personal de TI—, pruebas e iteraciones según retroalimentación. |
+| Avance III | Interactividad en JavaScript del lado del cliente: manejo de eventos, manipulación del DOM, validaciones y simulación de procesos. |
+| Siguientes | Integración con backend/API, base de datos, módulo de Personal de TI y pruebas integrales. |
 
 ---
 
 ## 3. Arquitectura
 
-La implementación actual es una solución frontend estática que separa la estructura del contenido y su presentación visual.
+La implementación actual es una solución frontend que separa la estructura del contenido, la presentación visual y la lógica de interacción del lado del cliente.
 
 ```text
 ┌─────────────────────────────────────────┐
@@ -183,8 +182,14 @@ La implementación actual es una solución frontend estática que separa la estr
                      │
                      ▼
 ┌─────────────────────────────────────────┐
+│            JavaScript (ES6+)            │
+│  Eventos, DOM, validaciones y estado    │
+└────────────────────┬────────────────────┘
+                     │
+                     ▼
+┌─────────────────────────────────────────┐
 │              Navegador web              │
-│    Visualización y enlaces entre vistas │
+│   Interacción y persistencia local      │
 └─────────────────────────────────────────┘
 ```
 
@@ -195,11 +200,11 @@ El diseño del proyecto considera:
 * Separación de responsabilidades.
 * Modularización y organización de archivos.
 * Bajo acoplamiento y alta cohesión como objetivos de diseño.
-* Reutilización de estilos y componentes visuales.
+* Reutilización de estilos, utilidades y componentes visuales.
 * Mantenibilidad y escalabilidad.
 * Trazabilidad de cambios mediante Git.
 
-La incorporación de JavaScript y una futura API se considera para siguientes etapas, no para la implementación actual.
+La incorporación de una API y base de datos en servidor se considera para etapas posteriores.
 
 ---
 
@@ -209,12 +214,14 @@ La incorporación de JavaScript y una futura API se considera para siguientes et
 | --- | --- |
 | HTML5 | Estructura semántica de las pantallas. |
 | CSS3 | Estilos, distribución visual y diseño responsive. |
+| JavaScript (ES6+) | Manejo de eventos, manipulación del DOM, validaciones y simulación de flujos. |
+| Web Storage (`localStorage` / `sessionStorage`) | Persistencia temporal de sesión simulada, borradores, feriados y confirmaciones. |
 | Git | Control de versiones. |
 | GitHub | Repositorio y colaboración. |
 | draw.io | Flujo de navegación y diagramas. |
 | Visual Studio Code | Edición del proyecto. |
 
-**Previsto para etapas posteriores:** JavaScript ES6+ para lógica e interacción, y GitHub Pages como posible plataforma de publicación.
+**Previsto para etapas posteriores:** backend/API con base de datos y publicación en GitHub Pages.
 
 ---
 
@@ -244,6 +251,15 @@ Rikimaka/
 │   │   ├── base.css
 │   │   ├── layout.css
 │   │   └── components.css
+│   ├── js/
+│   │   ├── general.js
+│   │   ├── autenticacion.js
+│   │   ├── reportes.js
+│   │   ├── vacaciones.js
+│   │   ├── solicitudes.js
+│   │   ├── calendario.js
+│   │   ├── historial.js
+│   │   └── estadisticas.js
 │   └── img/
 │       └── iconos/
 │
@@ -258,13 +274,13 @@ Rikimaka/
 └── README.md
 ```
 
-> **Estado actual (Avance II):** las páginas se encuentran en `src/`, los estilos en `assets/css/` y los recursos gráficos en `assets/img/iconos/`. La documentación del Avance I se conserva en `docs/`. El esquema anterior destaca los archivos principales y no necesariamente enumera todos los archivos auxiliares del repositorio.
+> **Estado actual (Avance III):** las pantallas HTML se encuentran en `src/`, los estilos en `assets/css/`, los módulos JavaScript en `assets/js/` y los recursos gráficos en `assets/img/iconos/`. La documentación del Avance I se conserva en `docs/`.
 
 ---
 
 ## 6. Organización de la implementación
 
-La implementación actual separa las pantallas HTML de los archivos de estilos CSS.
+La implementación actual separa las pantallas HTML, los estilos CSS y la lógica de interacción en módulos JavaScript independientes por dominio funcional.
 
 ### Pantallas HTML
 
@@ -318,7 +334,7 @@ Inicio de sesión (login.html)
        Secciones y formularios
 ```
 
-La navegación del Avance II se plantea mediante enlaces HTML. Los formularios y controles representan visualmente los procesos, pero no ejecutan operaciones reales ni guardan información.
+La navegación combina enlaces HTML entre vistas con interactividad JavaScript en el cliente: validación de formularios, manipulación del DOM, filtros dinámicos y persistencia simulada mediante `localStorage` y `sessionStorage`.
 
 ---
 
@@ -335,7 +351,7 @@ La navegación del Avance II se plantea mediante enlaces HTML. Los formularios y
 | Gestionar proyectos | No | No | Sí |
 | Consultar reportes | Sí | No | Según permisos |
 
-Esta tabla refleja los **permisos previstos** para el sistema completo. En el Avance II se muestran interfaces diferenciadas para Colaborador y Talento Humano, sin control real de acceso o autenticación.
+Esta tabla refleja los **permisos previstos** para el sistema completo. En el Avance III se simulan flujos diferenciados por rol desde `login.html` hacia las vistas de Colaborador y Talento Humano.
 
 ---
 
@@ -353,7 +369,7 @@ Esta tabla refleja los **permisos previstos** para el sistema completo. En el Av
 | RF-08 | Registrar presupuesto y recursos de proyectos. |
 | RF-09 | Consolidar información para análisis y reportes. |
 
-Los requerimientos se mantienen como referencia del proyecto. En el Avance II se desarrolla su **representación visual**, no la totalidad de su comportamiento funcional.
+Los requerimientos RF-01 a RF-06 y RF-09 cuentan con simulación interactiva en el frontend; la gestión de proyectos de TI (RF-07 y RF-08) se mantiene planificada para etapas posteriores.
 
 ---
 
@@ -405,7 +421,7 @@ El sistema contempla, para etapas funcionales posteriores, validaciones de:
 * Operaciones críticas.
 * Datos inconsistentes o incompletos.
 
-Durante el Avance II se diseñan los campos, mensajes y pantallas asociados a estos procesos. Las validaciones de negocio y el manejo efectivo de errores todavía no se consideran implementados.
+Durante el Avance III se implementan en el frontend validaciones de campos obligatorios, formatos de correo/cédula y contraseña, rangos de fechas, horas máximas por día, fechas duplicadas en feriados y comentarios obligatorios al rechazar solicitudes, mostrando mensajes de error o éxito directamente en el DOM.
 
 ---
 
@@ -531,11 +547,11 @@ Retroalimentación
 Ajustes
 ```
 
-Este proceso permite validar progresivamente la solución. El Avance I se concentró en el diseño y la documentación; el Avance II desarrolla las pantallas HTML/CSS correspondientes.
+Este proceso permite validar progresivamente la solución. El Avance I se concentró en el diseño y la documentación; el Avance II desarrolló las pantallas HTML/CSS; y el Avance III incorpora la interactividad en JavaScript del lado del cliente.
 
 ---
 
-## 14. Diseño de interfaz – Avances I y II
+## 14. Diseño e implementación – Avances I, II y III
 
 ### Avance I: wireframes
 
@@ -581,6 +597,60 @@ La presentación se organiza en los archivos `base.css`, `layout.css` y `compone
 * Paleta en grises con el carmesí `#9E0033` para acciones principales.
 * Títulos en serif y texto en Inter como referencias del diseño original.
 * Criterios de contraste y accesibilidad documentados en el Avance I, sujetos a verificación en la implementación.
+
+### Avance III: interactividad dinámica con JavaScript
+
+En esta etapa se implementa la lógica de interacción en el frontend utilizando JavaScript estándar del lado del cliente, respetando los estándares de código y sintaxis vistos en clase (declaración con `const`/`let`, nombres en `camelCase`, funciones descriptivas, manipulación del árbol de nodos DOM y escucha de eventos).
+
+#### Estructura de archivos JavaScript (`assets/js/`)
+
+Todo el código JavaScript se encuentra organizado dentro de la carpeta `assets/js/` por módulo funcional:
+
+```text
+assets/
+└── js/
+    ├── general.js         # Utilidades de mensajes en DOM, fechas, feriados base, menú responsive y cierre de sesión
+    ├── autenticacion.js   # Validación de correo/cédula y contraseña, y simulación de login por rol
+    ├── reportes.js        # CRUD dinámico de actividades, borrador en localStorage y confirmación dinámica
+    ├── vacaciones.js      # Cálculo de días hábiles, calendario interactivo, validaciones y confirmación dinámica
+    ├── solicitudes.js     # Aprobación/rechazo con actualización de tablas, pestañas y contadores en el DOM
+    ├── calendario.js      # CRUD de feriados y períodos permitidos, control de duplicados y pestañas
+    ├── historial.js       # Filtrado reactivo por fechas, proyecto y estado, más reportes recién enviados
+    └── estadisticas.js    # Filtrado dinámico por período/proyecto e impresión de reporte
+```
+
+#### Funcionalidades implementadas (Avance III)
+
+1. **Login simulado con validación de credenciales (`autenticacion.js`):**
+   - Validación de campos obligatorios, formato de correo electrónico o cédula (`1-2345-6789`) y longitud mínima de contraseña (6 caracteres).
+   - Mensajes dinámicos de error o éxito en el DOM antes de procesar y limpieza automática al editar (`input`).
+   - Selección o detección automática de rol con redirección simulada a `colaborador.html` o `administrador.html`.
+
+2. **Registro de reporte diario con CRUD y confirmación dinámica (`reportes.js`):**
+   - **Crear y eliminar:** Botón `+ Agregar actividad` y botones `Eliminar` por fila con actualización del contador de actividades.
+   - **Cálculo y validación:** Escucha de eventos `input` para recalcular el total diario, validando descripciones obligatorias, rangos por tarea (0.5–24 h) y máximo diario de 24 h con mensajes en el DOM.
+   - **Borrador y confirmación:** Guardado/restauración de borradores en `localStorage` y sincronización en `confirmar-reporte.html` mediante `sessionStorage`.
+
+3. **Solicitud de vacaciones y calendario interactivo (`vacaciones.js`):**
+   - Validación de fechas obligatorias, rango (`inicio <= fin`), período permitido (desde `2026-10-15`) y saldo suficiente.
+   - Cálculo automático de días hábiles excluyendo fines de semana y feriados registrados, con selección directa desde el calendario de octubre.
+   - Sincronización de los datos ingresados en la pantalla `confirmar-vacaciones.html`.
+
+4. **Aprobación y rechazo de solicitudes para Talento Humano (`solicitudes.js`):**
+   - Validación obligatoria del comentario en el DOM al rechazar una solicitud.
+   - Actualización de estado en pendientes, traslado visual de la fila a la tabla de aprobadas o rechazadas, actualización de contadores y alternado de pestañas.
+
+5. **Gestión de feriados y períodos permitidos (`calendario.js`):**
+   - CRUD completo de feriados con detección de fechas duplicadas, edición prellenada y actualización del contador en el DOM.
+   - Validación y guardado persistente de períodos permitidos en `localStorage`.
+
+6. **Búsqueda y filtrado en historial (`historial.js`):**
+   - Filtrado combinado en tiempo real (`change`, `submit`, `reset`) por rango de fechas (`desde`/`hasta`), proyecto y estado, con validación de rango de fechas.
+   - Incorporación en la tabla de los reportes enviados desde `confirmar-reporte.html`.
+
+7. **Estadísticas dinámicas y accesibilidad global (`estadisticas.js`, `general.js`):**
+   - Filtrado por período y proyecto en barras/tablas de eficiencia, recálculo de tarjetas KPI e impresión del reporte.
+   - Control de menús responsive (colaborador y administrador), pausa/reanudación de video en `index.html` y cierre de sesión.
 
 ---
 
@@ -632,9 +702,9 @@ cd Rikimaka
 
 Abrir el archivo **`src/index.html`** en un navegador web. También se puede abrir la carpeta del proyecto en Visual Studio Code y utilizar Live Server.
 
-Los archivos HTML enlazan los estilos ubicados en `assets/css/`. Para visualizar correctamente las páginas y los íconos, se debe conservar la estructura de carpetas del repositorio.
+Los archivos HTML enlazan los estilos ubicados en `assets/css/` y los scripts en `assets/js/`. Para visualizar correctamente las páginas, su interactividad y los íconos, se debe conservar la estructura de carpetas del repositorio.
 
-No es necesario instalar dependencias ni ejecutar un servidor backend para visualizar la maquetación del Avance II.
+No es necesario instalar dependencias ni ejecutar un servidor backend para ejecutar la aplicación web.
 
 ---
 
@@ -656,7 +726,7 @@ Demostración web
 
 **Estado:** No se incluye en este README un enlace público de GitHub Pages porque su publicación no se ha confirmado.
 
-**Acceso actual:** la maquetación puede visualizarse descargando o clonando el repositorio y abriendo `src/index.html`.
+**Acceso actual:** la aplicación puede ejecutarse descargando o clonando el repositorio y abriendo `src/index.html`.
 
 **Repositorio:** [Rikimaka en GitHub](https://github.com/pablo-hdz/Rikimaka).
 
@@ -666,7 +736,7 @@ Demostración web
 
 Los wireframes del Avance I, incluida la vista general de todas las pantallas (página 22), están en [`docs/wireframes-rikimaka.pdf`](docs/wireframes-rikimaka.pdf).
 
-Las pantallas implementadas del Avance II pueden revisarse directamente en los archivos HTML de `src/`. Las capturas de pantalla adicionales, si se requieren, podrán incorporarse posteriormente a la documentación.
+Las pantallas interactivas del proyecto pueden revisarse directamente en los archivos HTML de `src/` junto con los módulos JavaScript de `assets/js/`. Las capturas de pantalla adicionales, si se requieren, podrán incorporarse posteriormente a la documentación.
 
 Entre las vistas disponibles se encuentran:
 
@@ -689,10 +759,11 @@ Entre las vistas disponibles se encuentran:
 * [x] Diseño de interfaz: wireframes, flujo de navegación y procesos (Avance I).
 * [x] Incorporación de pantallas HTML para Colaborador y Talento Humano (Avance II).
 * [x] Incorporación de archivos CSS y recursos gráficos (Avance II).
-* [ ] Verificación integral de enlaces, adaptación responsive y accesibilidad de todas las pantallas.
-* [ ] Implementación de la lógica funcional de los módulos.
-* [ ] Implementación de validaciones de negocio.
-* [ ] Pruebas funcionales de operaciones y procesamiento de datos.
+* [x] Verificación integral de enlaces, adaptación responsive y accesibilidad de todas las pantallas.
+* [x] Implementación de la interactividad dinámica y manejo de eventos del DOM en JavaScript (Avance III).
+* [x] Implementación de validaciones de formularios y control de datos (Avance III).
+* [x] Simulación de operaciones de negocio: login por rol, CRUD de actividades/feriados y filtros en listas (Avance III).
+* [ ] Pruebas funcionales avanzadas y persistencia con backend / base de datos.
 * [ ] Iteraciones basadas en retroalimentación.
 * [ ] Ampliación de la documentación técnica.
 * [ ] Despliegue mediante GitHub Pages, si se decide publicar la aplicación.
